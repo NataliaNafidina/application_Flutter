@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Категории — Путеводитель</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .cat-header { padding: 8px 20px 4px; }
+    .cat-label { font-size: 13px; color: var(--text-muted); letter-spacing: 1.2px; text-transform: uppercase; margin-top: 8px; }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px 12px;
+      padding: 20px 16px 100px;
+    }
+    .cat-item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .cat-circle-wrap { position: relative; margin-bottom: 10px; }
+    .cat-circle {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: var(--accent-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; color: var(--accent-dark);
+    }
+    .cat-check {
+      position: absolute; bottom: 2px; right: 2px;
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--navy); color: #fff;
+      font-size: 13px; display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--bg);
+    }
+    .cat-item.unselected .cat-check { display: none; }
+    .cat-name { font-size: 13px; color: var(--navy-soft); line-height: 1.25; max-width: 100px; }
+    .show-bar {
+      position: absolute; bottom: 28px; left: 20px; right: 20px;
+      padding: 16px; text-align: center; border-radius: 14px;
+      background: #e5e5ea; color: var(--navy-soft);
+      font-weight: 600; font-size: 14px; letter-spacing: 0.8px;
+      text-decoration: none;
+    }
+    .show-bar.active { background: var(--accent); color: #fff; }
+  </style>
+</head>
+<body class="proto-page">
+  <div class="proto-topbar">
+    <a href="index.html">← Навигация</a>
+    <a href="places-list.html">← Список</a>
+  </div>
+  <div class="phone">
+    <div class="status-bar"><span>16:10</span><span class="island"></span><span class="status-icons">▮▮▮ ⌁ 🔋</span></div>
+    <div class="phone-inner">
+      <div class="nav-row">
+        <a class="back-btn" href="places-list.html">‹</a>
+        <a class="btn-text-accent" href="categories.html" style="margin-left:auto">Очистить</a>
+      </div>
+      <div class="cat-header"><div class="cat-label">Категории</div></div>
+      <div class="cat-grid">
+        <div class="cat-item"><div class="cat-circle-wrap"><div class="cat-circle">⛪</div><span class="cat-check">✓</span></div><span class="cat-name">Храм</span></div>
+        <div class="cat-item"><div class="cat-circle-wrap"><div class="cat-circle">🗿</div><span class="cat-check">✓</span></div><span class="cat-name">Памятник</span></div>
+        <div class="cat-item"><div class="cat-circle-wrap"><div class="cat-circle">🌳</div><span class="cat-check">✓</span></div><span class="cat-name">Парк</span></div>
+        <div class="cat-item"><div class="cat-circle-wrap"><div class="cat-circle">🎭</div><span class="cat-check">✓</span></div><span class="cat-name">Театр</span></div>
+        <div class="cat-item"><div class="cat-circle-wrap"><div class="cat-circle">🏛</div><span class="cat-check">✓</span></div><span class="cat-name">Музей</span></div>
+        <div class="cat-item"><div class="cat-circle-wrap"><div class="cat-circle">🛏</div><span class="cat-check">✓</span></div><span class="cat-name">Отель</span></div>
+        <div class="cat-item"><div class="cat-circle-wrap"><div class="cat-circle">🍽</div><span class="cat-check">✓</span></div><span class="cat-name">Ресторан</span></div>
+        <div class="cat-item"><div class="cat-circle-wrap"><div class="cat-circle">☕</div><span class="cat-check">✓</span></div><span class="cat-name">Кафе</span></div>
+        <div class="cat-item"><div class="cat-circle-wrap"><div class="cat-circle">✦</div><span class="cat-check">✓</span></div><span class="cat-name">Особое место</span></div>
+      </div>
+      <a class="show-bar active" href="places-list.html">ПОКАЗАТЬ (9)</a>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+</body>
+</html>

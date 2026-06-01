@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список (тёмная тема) — Путеводитель</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    body.proto-page { background: #121214; }
+    .list-scroll { padding: 0 16px 80px; }
+    .place-card {
+      background: #2c2c2e; border-radius: var(--radius-card); overflow: hidden;
+      margin-bottom: 20px; text-decoration: none; color: inherit; display: block;
+    }
+    .card-image { height: 200px; background-size: cover; background-position: center; position: relative; }
+    .card-badge { position: absolute; top: 14px; left: 14px; color: #fff; font-size: 14px; font-weight: 600; text-transform: lowercase; }
+    .card-fav { position: absolute; top: 12px; right: 14px; color: #fff; font-size: 22px; }
+    .card-body { background: #3a3a3c; padding: 16px 18px; }
+    .card-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: #e8e8ed; margin-bottom: 8px; }
+    .card-desc { font-size: 14px; color: #98989d; line-height: 1.45;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .bottom-nav {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 72px;
+      background: #1c1c1e; border-top: 1px solid #38383a;
+      display: flex; justify-content: space-around; align-items: center; padding-bottom: 16px;
+    }
+    .bottom-nav a { text-decoration: none; color: #98989d; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bottom-nav a.active { color: #e8e8ed; font-weight: 600; }
+    .phone { background: #1c1c1e; }
+    .status-bar { color: #e8e8ed; }
+    .phone-inner { padding-bottom: 72px; }
+    [data-theme="dark"] .status-bar .island { background: #000; }
+  </style>
+</head>
+<body class="proto-page">
+  <div class="proto-topbar">
+    <a href="index.html">← Навигация</a>
+    <a href="settings.html">← Настройки</a>
+    <a href="places-list.html">Светлая тема</a>
+  </div>
+  <div class="phone" data-theme="dark">
+    <div class="status-bar"><span>16:10</span><span class="island"></span><span class="status-icons">▮▮▮ ⌁ 🔋</span></div>
+    <div class="phone-inner">
+      <h1 class="screen-title-lg">Список интересных мест</h1>
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input type="search" placeholder="Поиск" readonly>
+        <a class="filter-btn" href="categories.html">☰</a>
+      </div>
+      <div class="list-scroll">
+        <a class="place-card" href="place-details.html">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80')">
+            <span class="card-badge">музей</span><span class="card-fav">♥</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Государственный Эрмитаж</div>
+            <p class="card-desc">Один из крупнейших и самых известных художественных музеев мира…</p>
+          </div>
+        </a>
+      </div>
+      <nav class="bottom-nav">
+        <a href="places-list-dark.html" class="active"><span style="font-size:22px">☰</span>Список</a>
+        <a href="favorites.html"><span style="font-size:22px">♥</span>Избранное</a>
+        <a href="settings.html"><span style="font-size:22px">⚙</span>Настройки</a>
+      </nav>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+</body>
+</html>

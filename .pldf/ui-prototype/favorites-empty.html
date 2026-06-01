@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Избранное (пусто) — Путеводитель</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .empty { text-align:center; padding:80px 32px; color:var(--text-muted); }
+    .empty p { margin-top:12px; font-size:15px; line-height:1.5; }
+    .empty a { display:inline-block; margin-top:24px; color:var(--accent); font-weight:600; text-decoration:none; }
+    .bottom-nav { position:absolute; bottom:0; left:0; right:0; height:72px; background:var(--bg);
+      border-top:1px solid #eee; display:flex; justify-content:space-around; align-items:center; padding-bottom:16px; }
+    .bottom-nav a { text-decoration:none; color:var(--text-muted); font-size:11px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+    .bottom-nav a.active { color:var(--navy); font-weight:600; }
+    .phone-inner { padding-bottom:72px; }
+  </style>
+</head>
+<body class="proto-page">
+  <div class="proto-topbar"><a href="index.html">← Навигация</a><a href="favorites.html">← С избранным</a></div>
+  <div class="phone">
+    <div class="status-bar"><span>16:36</span><span class="island"></span><span class="status-icons">▮▮▮ ⌁ 🔋</span></div>
+    <div class="phone-inner">
+      <h1 class="screen-title-center">Избранное</h1>
+      <div class="empty">
+        <div style="font-size:48px;opacity:0.4">♡</div>
+        <p>Здесь пока пусто.<br>Добавляйте места из каталога.</p>
+        <a href="places-list.html">Перейти к списку</a>
+      </div>
+      <nav class="bottom-nav">
+        <a href="places-list.html"><span style="font-size:22px">☰</span>Список</a>
+        <a href="favorites-empty.html" class="active"><span style="font-size:22px">♥</span>Избранное</a>
+        <a href="settings.html"><span style="font-size:22px">⚙</span>Настройки</a>
+      </nav>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+</body>
+</html>

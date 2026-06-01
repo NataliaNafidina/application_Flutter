@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интересные места — Прототип интерфейса</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Trebuchet MS', 'Gill Sans', sans-serif;
+      line-height: 1.6;
+      color: #2e3152;
+      background: #f0f2f5;
+      min-height: 100vh;
+    }
+    header {
+      background: #fff;
+      padding: 30px 40px;
+      border-bottom: 1px solid #e5e5ea;
+    }
+    header h1 { font-size: 1.8em; margin-bottom: 6px; }
+    header p { color: #8e8e93; }
+    .ref-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #e8f5e9;
+      border-radius: 10px;
+      font-size: 0.92em;
+      color: #2e3152;
+      max-width: 720px;
+    }
+    .legend { display: flex; gap: 20px; margin-top: 15px; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.9em; }
+    .priority-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .priority-dot.p1 { background: #28a745; }
+    .priority-dot.p2 { background: #ffc107; }
+    .priority-dot.p3 { background: #adb5bd; }
+    main { padding: 40px; max-width: 960px; }
+    .zone-section { margin-bottom: 40px; }
+    .zone-title {
+      font-size: 1.25em;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #c8e6c9;
+    }
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+    .screen-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .screen-link:hover {
+      border-color: #81c784;
+      box-shadow: 0 4px 12px rgba(46, 49, 82, 0.08);
+    }
+    .priority-badge { font-size: 0.85em; font-weight: 600; white-space: nowrap; }
+    .priority-badge.p1 { color: #28a745; }
+    .priority-badge.p2 { color: #d39e00; }
+    .priority-badge.p3 { color: #6c757d; }
+    .screen-name { font-weight: 500; }
+    .screen-desc { font-size: 0.82em; color: #8e8e93; margin-top: 2px; }
+    footer {
+      padding: 20px 40px;
+      color: #8e8e93;
+      font-size: 0.9em;
+      border-top: 1px solid #e5e5ea;
+      background: #fff;
+    }
+    @media (max-width: 768px) {
+      header, main, footer { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Интересные места (Путеводитель)</h1>
+    <p>Прототип пользовательского интерфейса — Android, мобильные макеты 390×844</p>
+    <div class="ref-note">
+      Дизайн воспроизведён по предоставленным скриншотам: светлая тема, navy <code>#2E3152</code>, акцент <code>#81C784</code>, карточки мест, компактный список при поиске, сетка категорий, детали с hero-изображением.
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="priority-dot p1"></span><span>P1 — Критично</span></div>
+      <div class="legend-item"><span class="priority-dot p2"></span><span>P2 — Важно</span></div>
+      <div class="legend-item"><span class="priority-dot p3"></span><span>P3 — Опционально</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="zone-section">
+      <h2 class="zone-title">Знакомство с приложением</h2>
+      <div class="screens-grid">
+        <a href="onboarding.html" class="screen-link">
+          <span class="priority-badge p2">◐ P2</span>
+          <div><span class="screen-name">Онбординг — слайд 1</span><div class="screen-desc">Приветствие, «Пропустить», индикатор страниц</div></div>
+        </a>
+        <a href="onboarding-2.html" class="screen-link">
+          <span class="priority-badge p2">◐ P2</span>
+          <div><span class="screen-name">Онбординг — слайд 2</span><div class="screen-desc">Поиск и фильтры</div></div>
+        </a>
+        <a href="onboarding-3.html" class="screen-link">
+          <span class="priority-badge p2">◐ P2</span>
+          <div><span class="screen-name">Онбординг — слайд 3</span><div class="screen-desc">Избранное, кнопка «Начать»</div></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="zone-section">
+      <h2 class="zone-title">Каталог и поиск</h2>
+      <div class="screens-grid">
+        <a href="places-list.html" class="screen-link">
+          <span class="priority-badge p1">● P1</span>
+          <div><span class="screen-name">Список мест (карточки)</span><div class="screen-desc">Каталог, поиск, переход к фильтрам и деталям</div></div>
+        </a>
+        <a href="places-search.html" class="screen-link">
+          <span class="priority-badge p1">● P1</span>
+          <div><span class="screen-name">Результаты поиска</span><div class="screen-desc">Компактный список с миниатюрами</div></div>
+        </a>
+        <a href="categories.html" class="screen-link">
+          <span class="priority-badge p1">● P1</span>
+          <div><span class="screen-name">Фильтр по категориям</span><div class="screen-desc">Сетка 3×3, «Показать (N)»</div></div>
+        </a>
+        <a href="place-details.html" class="screen-link">
+          <span class="priority-badge p1">● P1</span>
+          <div><span class="screen-name">Карточка места</span><div class="screen-desc">Hero, описание, адрес, избранное</div></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="zone-section">
+      <h2 class="zone-title">Избранное</h2>
+      <div class="screens-grid">
+        <a href="favorites.html" class="screen-link">
+          <span class="priority-badge p1">● P1</span>
+          <div><span class="screen-name">Избранное</span><div class="screen-desc">Сохранённые места, удаление (×)</div></div>
+        </a>
+        <a href="favorites-empty.html" class="screen-link">
+          <span class="priority-badge p1">● P1</span>
+          <div><span class="screen-name">Избранное (пусто)</span><div class="screen-desc">Пустое состояние списка</div></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="zone-section">
+      <h2 class="zone-title">Настройки и тема</h2>
+      <div class="screens-grid">
+        <a href="settings.html" class="screen-link">
+          <span class="priority-badge p1">● P1</span>
+          <div><span class="screen-name">Настройки</span><div class="screen-desc">Тёмная тема, ссылка на туториал (P3)</div></div>
+        </a>
+        <a href="places-list-dark.html" class="screen-link">
+          <span class="priority-badge p1">● P1</span>
+          <div><span class="screen-name">Список — тёмная тема</span><div class="screen-desc">Превью после включения темы</div></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Прототип для утверждения дизайна. Запуск: см. <code>README.md</code> в этой папке.</p>
+    <p><small>Функциональность (поиск, фильтрация, сохранение) будет реализована на этапе разработки.</small></p>
+  </footer>
+</body>
+</html>

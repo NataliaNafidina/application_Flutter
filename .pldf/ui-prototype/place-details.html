@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Детали места — Путеводитель</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .hero {
+      height: 380px;
+      background: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80') center/cover;
+      position: relative;
+    }
+    .hero .back-btn { position: absolute; top: 52px; left: 16px; }
+    .detail-content { padding: 24px 22px 100px; }
+    .detail-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+    .detail-cat { font-size: 15px; color: var(--text-muted); text-transform: lowercase; margin-bottom: 18px; }
+    .detail-address {
+      font-size: 14px; color: var(--accent-dark); margin-bottom: 16px;
+      padding: 10px 12px; background: var(--bg-search); border-radius: 10px;
+    }
+    .detail-desc { font-size: 15px; color: var(--text-body); line-height: 1.55; }
+    .fav-bar {
+      position: absolute; bottom: 28px; left: 0; right: 0;
+      border-top: 1px solid #e5e5ea;
+      padding: 18px;
+      text-align: center;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; color: var(--navy);
+      font-weight: 600; font-size: 16px;
+      text-decoration: none;
+    }
+    .phone-inner { position: relative; }
+  </style>
+</head>
+<body class="proto-page">
+  <div class="proto-topbar">
+    <a href="index.html">← Навигация</a>
+    <a href="places-list.html">← Список</a>
+    <a href="favorites.html">Избранное</a>
+  </div>
+  <div class="phone">
+    <div class="hero">
+      <a class="back-btn circle" href="places-list.html">‹</a>
+    </div>
+    <div class="phone-inner" style="margin-top:-2px">
+      <div class="detail-content">
+        <h1 class="detail-title">Государственный Эрмитаж</h1>
+        <p class="detail-cat">музей</p>
+        <p class="detail-address">📍 Дворцовая площадь, 2, Санкт-Петербург</p>
+        <p class="detail-desc">Один из крупнейших и самых известных художественных музеев мира, расположенный в Санкт-Петербурге. Его коллекции охватывают историю мирового искусства с древнейших времён до наших дней. Здесь можно увидеть шедевры живописи, скульптуры, графики, декоративно-прикладного искусства, археологические находки и многое другое. Эрмитаж — это не только музей, но и культурный центр мирового значения.</p>
+      </div>
+      <a class="fav-bar" href="favorites.html"><span>♥</span> В Избранном</a>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+</body>
+</html>

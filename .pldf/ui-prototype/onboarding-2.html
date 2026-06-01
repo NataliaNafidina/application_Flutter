@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Онбординг 2 — Путеводитель</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .onboard-body { display:flex; flex-direction:column; min-height:calc(var(--phone-h) - 50px); padding-bottom:40px; }
+    .onboard-skip { text-align:right; padding:4px 24px 0; }
+    .onboard-center { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:40px 32px; text-align:center; }
+    .feature-icon { width:80px; height:80px; margin-bottom:32px; color:var(--navy); font-size:56px; }
+    .onboard-title { font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--navy); line-height:1.35; margin-bottom:16px; max-width:280px; }
+    .onboard-sub { font-size:15px; color:var(--text-muted); line-height:1.5; max-width:260px; }
+    .onboard-dots { display:flex; gap:8px; justify-content:center; padding:24px; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#d1d1d6; }
+    .dot.active { width:28px; border-radius:4px; background:var(--accent); }
+  </style>
+</head>
+<body class="proto-page">
+  <div class="proto-topbar">
+    <a href="index.html">← Навигация</a>
+    <a href="onboarding.html">← Назад</a>
+    <a href="onboarding-3.html">Далее →</a>
+  </div>
+  <div class="phone">
+    <div class="status-bar"><span>16:09</span><span class="island"></span><span class="status-icons">▮▮▮ ⌁ 🔋</span></div>
+    <div class="phone-inner onboard-body">
+      <div class="onboard-skip"><a class="btn-text-accent" href="places-list.html">Пропустить</a></div>
+      <div class="onboard-center">
+        <div class="feature-icon" aria-hidden="true">⌕</div>
+        <h1 class="onboard-title">Ищи и фильтруй по категориям</h1>
+        <p class="onboard-sub">Музеи, парки, кафе и другие места — выбери то, что интересно именно тебе.</p>
+      </div>
+      <div class="onboard-dots"><span class="dot"></span><span class="dot active"></span><span class="dot"></span></div>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+</body>
+</html>

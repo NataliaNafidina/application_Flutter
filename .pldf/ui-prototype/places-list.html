@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Список мест — Путеводитель</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .list-scroll { padding: 0 16px 80px; }
+    .place-card {
+      background: var(--bg);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(46, 49, 82, 0.08);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .card-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: lowercase;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+    .card-fav {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      color: #fff;
+      font-size: 22px;
+      text-decoration: none;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .card-fav.active { color: #fff; }
+    .card-body {
+      background: var(--bg-card-footer);
+      padding: 16px 18px 18px;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-soft);
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: var(--bg);
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding-bottom: 16px;
+      z-index: 5;
+    }
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .bottom-nav a.active { color: var(--navy); font-weight: 600; }
+    .bottom-nav .ico { font-size: 22px; }
+    .phone { padding-bottom: 0; }
+    .phone-inner { padding-bottom: 72px; }
+  </style>
+</head>
+<body class="proto-page">
+  <div class="proto-topbar">
+    <a href="index.html">← Навигация</a>
+    <a href="categories.html">Фильтры</a>
+    <a href="places-search.html">Поиск (компакт)</a>
+    <a href="favorites.html">Избранное</a>
+    <a href="settings.html">Настройки</a>
+  </div>
+  <div class="phone">
+    <div class="status-bar"><span>16:10</span><span class="island"></span><span class="status-icons">▮▮▮ ⌁ 🔋</span></div>
+    <div class="phone-inner">
+      <h1 class="screen-title-lg">Список интересных мест</h1>
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input type="search" placeholder="Поиск" readonly onclick="location.href='places-search.html'">
+        <a class="filter-btn" href="categories.html" title="Категории">☰</a>
+      </div>
+      <div class="list-scroll">
+        <a class="place-card" href="place-details.html">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80')">
+            <span class="card-badge">музей</span>
+            <span class="card-fav active" onclick="event.preventDefault();location.href='favorites.html'">♥</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Государственный Эрмитаж</div>
+            <p class="card-desc">Один из крупнейших и самых известных художественных музеев мира, расположенный в Санкт-Петербурге…</p>
+          </div>
+        </a>
+        <a class="place-card" href="place-details.html">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80')">
+            <span class="card-badge">парк</span>
+            <span class="card-fav" onclick="event.preventDefault()">♡</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Парк Горького</div>
+            <p class="card-desc">Центральный парк Москвы, одно из самых популярных мест отдыха горожан и туристов…</p>
+          </div>
+        </a>
+        <a class="place-card" href="place-details.html">
+          <div class="card-image" style="background-image:url('https://images.unsplash.com/photo-1486406146925-ccea0df962bd?w=600&q=80')">
+            <span class="card-badge">кафе</span>
+            <span class="card-fav" onclick="event.preventDefault()">♡</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Кафе Пушкинъ</div>
+            <p class="card-desc">Легендарное московское кафе с атмосферой XIX века и классической кухней…</p>
+          </div>
+        </a>
+      </div>
+      <nav class="bottom-nav" aria-label="Основная навигация">
+        <a href="places-list.html" class="active"><span class="ico">☰</span>Список</a>
+        <a href="favorites.html"><span class="ico">♥</span>Избранное</a>
+        <a href="settings.html"><span class="ico">⚙</span>Настройки</a>
+      </nav>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+</body>
+</html>

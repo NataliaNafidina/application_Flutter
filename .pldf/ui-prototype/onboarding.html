@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Онбординг — Путеводитель</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .onboard-body {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(var(--phone-h) - 50px);
+      padding-bottom: 40px;
+    }
+    .onboard-skip {
+      text-align: right;
+      padding: 4px 24px 0;
+    }
+    .onboard-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 32px;
+      text-align: center;
+    }
+    .signpost-icon {
+      width: 88px;
+      height: 88px;
+      margin-bottom: 36px;
+    }
+    .signpost-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+    .onboard-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 16px;
+      max-width: 280px;
+    }
+    .onboard-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      max-width: 260px;
+    }
+    .onboard-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      padding: 24px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d1d1d6;
+    }
+    .dot.active {
+      width: 28px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+  </style>
+</head>
+<body class="proto-page">
+  <div class="proto-topbar">
+    <a href="index.html">← Навигация прототипа</a>
+    <a href="onboarding-2.html">След. слайд →</a>
+    <a href="places-list.html">Пропустить → Список</a>
+  </div>
+  <div class="phone">
+    <div class="status-bar">
+      <span>16:09</span>
+      <span class="island" aria-hidden="true"></span>
+      <span class="status-icons">▮▮▮ ⌁ 🔋</span>
+    </div>
+    <div class="phone-inner onboard-body">
+      <div class="onboard-skip">
+        <a class="btn-text-accent" href="places-list.html">Пропустить</a>
+      </div>
+      <div class="onboard-center">
+        <div class="signpost-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 8v48M32 8l-14 10h10v6H26L32 8zm0 0l14 10H36v6h10L32 8z" stroke="#2E3152" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="28" y="44" width="8" height="12" rx="1" fill="#2E3152"/>
+          </svg>
+        </div>
+        <h1 class="onboard-title">Добро пожаловать в Путеводитель</h1>
+        <p class="onboard-sub">Ищи новые локации и сохраняй самые любимые.</p>
+      </div>
+      <div class="onboard-dots" aria-label="Слайд 1 из 3">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+</body>
+</html>

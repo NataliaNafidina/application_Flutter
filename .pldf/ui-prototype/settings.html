@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Настройки — Путеводитель</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .settings-list { list-style: none; margin-top: 8px; }
+    .settings-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; border-bottom: 1px solid #e5e5ea;
+      font-size: 17px; color: var(--navy);
+    }
+    .settings-item a { color: inherit; text-decoration: none; flex: 1; }
+    .switch {
+      width: 51px; height: 31px; background: #e5e5ea; border-radius: 16px;
+      position: relative; cursor: pointer; border: none; flex-shrink: 0;
+    }
+    .switch::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 27px; height: 27px; background: #fff; border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15); transition: transform 0.2s;
+    }
+    .switch.on { background: var(--accent); }
+    .switch.on::after { transform: translateX(20px); }
+    .info-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 2px solid var(--accent); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; text-decoration: none;
+    }
+    .bottom-nav {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 72px;
+      background: var(--bg); border-top: 1px solid #eee;
+      display: flex; justify-content: space-around; align-items: center;
+      padding-bottom: 16px; z-index: 5;
+    }
+    .bottom-nav a { text-decoration: none; color: var(--text-muted); font-size: 11px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bottom-nav a.active { color: var(--navy); font-weight: 600; }
+    .phone-inner { padding-bottom: 72px; }
+  </style>
+</head>
+<body class="proto-page">
+  <div class="proto-topbar">
+    <a href="index.html">← Навигация</a>
+    <a href="places-list-dark.html">Тёмная тема (превью)</a>
+    <a href="onboarding.html">Туториал (P3)</a>
+  </div>
+  <div class="phone">
+    <div class="status-bar"><span>16:12</span><span class="island"></span><span class="status-icons">▮▮▮ ⌁ 🔋</span></div>
+    <div class="phone-inner">
+      <h1 class="screen-title-center">Настройки</h1>
+      <ul class="settings-list">
+        <li class="settings-item">
+          <span>Тёмная тема</span>
+          <button type="button" class="switch" id="themeSwitch" aria-label="Тёмная тема" onclick="toggleTheme()"></button>
+        </li>
+        <li class="settings-item">
+          <a href="onboarding.html">Смотреть туториал</a>
+          <a class="info-icon" href="onboarding.html" title="Онбординг">i</a>
+        </li>
+      </ul>
+      <nav class="bottom-nav">
+        <a href="places-list.html"><span style="font-size:22px">☰</span>Список</a>
+        <a href="favorites.html"><span style="font-size:22px">♥</span>Избранное</a>
+        <a href="settings.html" class="active"><span style="font-size:22px">⚙</span>Настройки</a>
+      </nav>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+  <script>
+    function toggleTheme() {
+      const sw = document.getElementById('themeSwitch');
+      sw.classList.toggle('on');
+      if (sw.classList.contains('on')) {
+        window.location.href = 'places-list-dark.html';
+      }
+    }
+  </script>
+</body>
+</html>

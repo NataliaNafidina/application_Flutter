@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Поиск мест — Путеводитель</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    .compact-list { list-style: none; padding: 8px 0 60px; }
+    .compact-item {
+      display: flex;
+      gap: 14px;
+      padding: 12px 20px;
+      text-decoration: none;
+      color: inherit;
+      align-items: center;
+    }
+    .compact-item:hover { background: rgba(129,199,132,0.08); }
+    .compact-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      background-size: cover;
+      background-position: center;
+      flex-shrink: 0;
+    }
+    .compact-text { flex: 1; min-width: 0; padding-bottom: 12px; border-bottom: 1px solid var(--separator); }
+    .compact-item:last-child .compact-text { border-bottom: none; }
+    .compact-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .compact-cat { font-size: 14px; color: var(--text-muted); }
+    .clear-btn {
+      width: 22px; height: 22px; background: #636366; color: #fff;
+      border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; line-height: 1;
+    }
+    .search-bar input { font-weight: 400; }
+  </style>
+</head>
+<body class="proto-page">
+  <div class="proto-topbar">
+    <a href="index.html">← Навигация</a>
+    <a href="places-list.html">← К списку (карточки)</a>
+  </div>
+  <div class="phone">
+    <div class="status-bar"><span>16:38</span><span class="island"></span><span class="status-icons">▮▮▮ ⌁ 🔋</span></div>
+    <div class="phone-inner">
+      <div class="nav-row">
+        <a class="back-btn" href="places-list.html">‹</a>
+        <span style="flex:1;text-align:center;font-weight:600;font-size:17px;color:var(--navy)">Список интересных мест</span>
+        <span style="width:36px"></span>
+      </div>
+      <div class="search-bar" style="margin-bottom:8px">
+        <span class="search-icon">⌕</span>
+        <input type="search" value="муз" aria-label="Поиск">
+        <a class="clear-btn" href="places-list.html" title="Очистить">×</a>
+      </div>
+      <ul class="compact-list">
+        <li><a class="compact-item" href="place-details.html">
+          <div class="compact-thumb" style="background-image:url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=200&q=80')"></div>
+          <div class="compact-text"><div class="compact-title">Государственный Эрмитаж</div><div class="compact-cat">Музей</div></div>
+        </a></li>
+        <li><a class="compact-item" href="place-details.html">
+          <div class="compact-thumb" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=200&q=80')"></div>
+          <div class="compact-text"><div class="compact-title">Третьяковская галерея</div><div class="compact-cat">Музей</div></div>
+        </a></li>
+      </ul>
+    </div>
+    <div class="home-indicator"></div>
+  </div>
+</body>
+</html>

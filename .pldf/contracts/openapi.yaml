@@ -1,0 +1,201 @@
+openapi: 3.0.3
+info:
+  title: Интересные места — Catalog API
+  description: |
+    Внешний REST API для синхронизации каталога мест (перспектива).
+    Избранное и настройки хранятся только на устройстве — см. local-operations.md.
+  version: 1.0.0
+  contact:
+    name: Nafidina Navigator (учебный проект)
+
+servers:
+  - url: https://api.example.com
+    description: Production (заглушка URL)
+  - url: http://localhost:8080
+    description: Локальный mock-сервер для разработки
+
+tags:
+  - name: places
+    description: Каталог интересных мест
+  - name: categories
+    description: Справочник категорий для фильтров
+
+paths:
+  /v1/places:
+    get:
+      tags: [places]
+      summary: Список мест с поиском и фильтром по категориям
+      description: |
+        Экраны: places-list.html, places-search.html, categories.html (после «ПОКАЗАТЬ»).
+      operationId: listPlaces
+      parameters:
+        - name: q
+          in: query
+          required: false
+          description: Текстовый поиск по названию
+          schema:
+            type: string
+            example: муз
+        - name: categoryIds
+          in: query
+          required: false
+          description: Id категорий через запятую
+          schema:
+            type: string
+            example: museum,park
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaceListResponse'
+        '400':
+          description: Некорректные параметры
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: invalid_category_ids
+        '500':
+          description: Внутренняя ошибка сервера
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/places/{placeId}:
+    get:
+      tags: [places]
+      summary: Детали места
+      description: 'Экран: place-details.html'
+      operationId: getPlaceById
+      parameters:
+        - $ref: '#/components/parameters/PlaceId'
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Place'
+        '404':
+          description: Место не найдено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: place_not_found
+        '500':
+          description: Внутренняя ошибка сервера
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/categories:
+    get:
+      tags: [categories]
+      summary: Справочник категорий
+      description: 'Экран: categories.html'
+      operationId: listCategories
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryListResponse'
+        '500':
+          description: Внутренняя ошибка сервера
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  parameters:
+    PlaceId:
+      name: placeId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: hermitage
+
+  schemas:
+    Place:
+      type: object
+      required:
+        - id
+        - name
+        - categoryId
+        - shortDescription
+        - fullDescription
+        - address
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        categoryId:
+          type: string
+        shortDescription:
+          type: string
+        fullDescription:
+          type: string
+        address:
+          type: string
+        imageUrl:
+          type: string
+          format: uri
+          nullable: true
+
+    Category:
+      type: object
+      required:
+        - id
+        - name
+        - iconKey
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        iconKey:
+          type: string
+
+    PlaceListResponse:
+      type: object
+      required:
+        - items
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Place'
+        total:
+          type: integer
+          minimum: 0
+
+    CategoryListResponse:
+      type: object
+      required:
+        - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          description: Код ошибки
