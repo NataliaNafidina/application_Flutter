@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../data/repositories/places_repository_mock.dart';
@@ -44,7 +45,7 @@ class PlaceDetailsPage extends ConsumerWidget {
                           child: CircleAvatar(
                             backgroundColor: Colors.black26,
                             child: IconButton(
-                              onPressed: () => Navigator.of(context).pop(),
+                              onPressed: () => context.pop(),
                               icon: const Icon(
                                 Icons.chevron_left,
                                 color: Colors.white,

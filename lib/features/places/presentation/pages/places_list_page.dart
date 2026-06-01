@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/empty_state.dart';
 import '../../../favorites/presentation/providers/favorites_providers.dart';
 import '../providers/places_providers.dart';
 import '../widgets/place_card.dart';
 import '../widgets/places_search_bar.dart';
-import 'categories_page.dart';
-import 'place_details_page.dart';
-import 'places_search_page.dart';
 
 class PlacesListPage extends ConsumerWidget {
   const PlacesListPage({super.key});
@@ -32,16 +30,8 @@ class PlacesListPage extends ConsumerWidget {
             ),
             PlacesSearchBar(
               readOnly: true,
-              onTap: () => Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(
-                  builder: (_) => const PlacesSearchPage(),
-                ),
-              ),
-              onFilterTap: () => Navigator.of(context).push<void>(
-                MaterialPageRoute<void>(
-                  builder: (_) => const CategoriesPage(),
-                ),
-              ),
+              onTap: () => context.push('/places/search'),
+              onFilterTap: () => context.push('/places/categories'),
             ),
             Expanded(
               child: placesAsync.when(
@@ -64,7 +54,7 @@ class PlacesListPage extends ConsumerWidget {
                       return PlaceCard(
                         place: place,
                         isFavorite: favorites.contains(place.id),
-                        onTap: () => _openDetails(context, place.id),
+                        onTap: () => context.push('/places/${place.id}'),
                         onFavoriteToggle: () => ref
                             .read(favoritesProvider.notifier)
                             .toggle(place.id),
@@ -80,11 +70,4 @@ class PlacesListPage extends ConsumerWidget {
     );
   }
 
-  void _openDetails(BuildContext context, String placeId) {
-    Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) => PlaceDetailsPage(placeId: placeId),
-      ),
-    );
-  }
 }

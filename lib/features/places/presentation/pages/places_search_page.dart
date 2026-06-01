@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/empty_state.dart';
 import '../providers/places_providers.dart';
 import '../widgets/place_compact_tile.dart';
 import '../widgets/places_search_bar.dart';
-import 'place_details_page.dart';
 
 class PlacesSearchPage extends ConsumerStatefulWidget {
   const PlacesSearchPage({super.key});
@@ -46,7 +46,7 @@ class _PlacesSearchPageState extends ConsumerState<PlacesSearchPage> {
               child: Row(
                 children: [
                   IconButton(
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: () => context.pop(),
                     icon: const Icon(Icons.chevron_left, size: 32),
                   ),
                   Expanded(
@@ -87,12 +87,7 @@ class _PlacesSearchPageState extends ConsumerState<PlacesSearchPage> {
                       final place = places[index];
                       return PlaceCompactTile(
                         place: place,
-                        onTap: () => Navigator.of(context).push<void>(
-                          MaterialPageRoute<void>(
-                            builder: (_) =>
-                                PlaceDetailsPage(placeId: place.id),
-                          ),
-                        ),
+                        onTap: () => context.push('/places/${place.id}'),
                       );
                     },
                   );

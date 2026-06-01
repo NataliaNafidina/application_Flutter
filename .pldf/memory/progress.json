@@ -1,7 +1,8 @@
 {
-  "currentStep": "step-02-navigation",
+  "currentStep": "step-03-api-integration",
   "completedSteps": [
-    "step-01-screens-and-state"
+    "step-01-screens-and-state",
+    "step-02-navigation"
   ],
   "plannedSteps": [
     "step-01-screens-and-state",
@@ -15,7 +16,10 @@
       "status": "completed",
       "completedAt": "2026-06-01"
     },
-    "step-02-navigation": "planned",
+    "step-02-navigation": {
+      "status": "completed",
+      "completedAt": "2026-06-01"
+    },
     "step-03-api-integration": "planned",
     "step-04-local-storage-cache": "planned",
     "step-05-automated-testing": "planned"

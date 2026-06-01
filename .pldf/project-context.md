@@ -1,6 +1,6 @@
 # Контекст проекта: Интересные места
 
-**Последнее обновление**: 2026-06-01 (implement, step-01)
+**Последнее обновление**: 2026-06-01 (implement, step-02)
 
 ## Обзор проекта
 
@@ -9,8 +9,8 @@
 ## Текущий статус
 
 - **Текущий этап**: implement
-- **Текущий шаг реализации**: step-02-navigation
-- **Прогресс реализации**: 1/5 шагов завершено
+- **Текущий шаг реализации**: step-03-api-integration
+- **Прогресс реализации**: 2/5 шагов завершено
 - **Прогресс планирования**: 5/5 шагов запланировано
 
 ## Навигация по решениям
@@ -50,7 +50,7 @@
 | Шаг | Название | Статус | Контекст |
 |-----|----------|--------|----------|
 | 01 | Экраны и состояние | Завершен | [implementation-context.md](steps/step-01-screens-and-state/implementation-context.md) |
-| 02 | Навигация | Запланирован | [planning-context.md](steps/step-02-navigation/planning-context.md) |
+| 02 | Навигация | Завершен | [implementation-context.md](steps/step-02-navigation/implementation-context.md) |
 | 03 | API | Запланирован | [planning-context.md](steps/step-03-api-integration/planning-context.md) |
 | 04 | Локальное хранилище и кэш | Запланирован | [planning-context.md](steps/step-04-local-storage-cache/planning-context.md) |
 | 05 | Автотестирование | Запланирован | [planning-context.md](steps/step-05-automated-testing/planning-context.md) |
@@ -61,7 +61,7 @@
 
 1. **Решения этапа** — в соответствующем артефакте, раздел «Ключевые решения этапа»
 2. **Решения шага** — в `planning-context.md` / `implementation-context.md` директории шага
-3. **Реализация** — `/pldf.implement` продолжить с step-02-navigation
+3. **Реализация** — `/pldf.implement` продолжить с step-03-api-integration
 
 ---
 

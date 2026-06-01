@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/widgets/empty_state.dart';
-import '../../../places/presentation/pages/place_details_page.dart';
 import '../../../places/presentation/providers/places_providers.dart';
 import '../../../places/presentation/widgets/place_card.dart';
 import '../providers/favorites_providers.dart';
@@ -50,12 +50,7 @@ class FavoritesPage extends ConsumerWidget {
                         place: place,
                         isFavorite: true,
                         showRemove: true,
-                        onTap: () => Navigator.of(context).push<void>(
-                          MaterialPageRoute<void>(
-                            builder: (_) =>
-                                PlaceDetailsPage(placeId: place.id),
-                          ),
-                        ),
+                        onTap: () => context.push('/places/${place.id}'),
                         onFavoriteToggle: () {},
                         onRemove: () => ref
                             .read(favoritesProvider.notifier)

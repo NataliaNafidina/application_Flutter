@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../providers/places_providers.dart';
@@ -28,7 +29,7 @@ class CategoriesPage extends ConsumerWidget {
                       child: Row(
                         children: [
                           IconButton(
-                            onPressed: () => Navigator.of(context).pop(),
+                            onPressed: () => context.pop(),
                             icon: const Icon(Icons.chevron_left, size: 32),
                           ),
                           const Spacer(),
@@ -160,7 +161,7 @@ class CategoriesPage extends ConsumerWidget {
                   child: FilledButton(
                     onPressed: selected.isEmpty
                         ? null
-                        : () => Navigator.of(context).pop(),
+                        : () => context.pop(),
                     style: FilledButton.styleFrom(
                       backgroundColor: selected.isEmpty
                           ? const Color(0xFFE5E5EA)
