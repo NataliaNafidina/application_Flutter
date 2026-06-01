@@ -1,6 +1,44 @@
+# Secrets and credentials (never commit)
+.env
+.env.local
+.env.production
+.env.development
+.env.test
+.env.*.local
+*.env
+*.secret
+*.key
+*.pem
+*.p12
+*.pfx
+*.cer
+*.crt
+config/secrets.json
+secrets.yaml
+secrets.yml
+credentials.json
+credentials.yaml
+*.token
+*.password
+*.passwd
+*.auth
+
 # Miscellaneous
 *.class
 *.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.bak
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.fseventsd/
+.Spotlight-V100/
+.TemporaryItems/
 *.pyc
 *.swp
 .DS_Store
@@ -17,6 +55,11 @@ migrate_working_dir/
 *.ipr
 *.iws
 .idea/
+.vscode/
+.cursor/
+.history/
+*.sublime-*
+.fleet/
 
 # The .vscode folder contains launch configuration and tasks you configure in
 # VS Code which you may wish to be included in version control, so this line
@@ -43,3 +86,17 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Databases and cache
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+.cache/
+.temp/
+.tmp/
+
+# Flutter plugins (generated)
+.flutter-plugins
+.packages
