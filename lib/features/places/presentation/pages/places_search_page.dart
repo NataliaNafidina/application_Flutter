@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/widgets/async_error_view.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../providers/places_providers.dart';
+import '../providers/search_history_providers.dart';
 import '../widgets/place_compact_tile.dart';
 import '../widgets/places_search_bar.dart';
 
@@ -32,10 +34,17 @@ class _PlacesSearchPageState extends ConsumerState<PlacesSearchPage> {
     super.dispose();
   }
 
+  void _applyHistoryQuery(String query) {
+    _controller.text = query;
+    ref.read(searchQueryProvider.notifier).state = query;
+    ref.read(searchHistoryActionsProvider).applyQuery(query);
+  }
+
   @override
   Widget build(BuildContext context) {
     final resultsAsync = ref.watch(searchResultsProvider);
     final query = ref.watch(searchQueryProvider);
+    final historyAsync = ref.watch(searchHistoryProvider);
 
     return Scaffold(
       body: SafeArea(
@@ -68,17 +77,62 @@ class _PlacesSearchPageState extends ConsumerState<PlacesSearchPage> {
                 ref.read(searchQueryProvider.notifier).state = '';
               },
             ),
+            if (query.trim().isEmpty)
+              historyAsync.when(
+                loading: () => const SizedBox.shrink(),
+                error: (_, _) => const SizedBox.shrink(),
+                data: (history) {
+                  if (history.isEmpty) return const SizedBox.shrink();
+                  return Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Недавние запросы',
+                            style: Theme.of(context).textTheme.labelLarge,
+                          ),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: history
+                                .map(
+                                  (item) => ActionChip(
+                                    label: Text(item),
+                                    onPressed: () => _applyHistoryQuery(item),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
             Expanded(
               child: resultsAsync.when(
                 loading: () =>
                     const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Center(child: Text('Ошибка: $e')),
+                error: (e, _) => AsyncErrorView(
+                  message: e.toString().replaceFirst('Exception: ', ''),
+                  onRetry: () =>
+                      ref.invalidate(placesCatalogSyncProvider),
+                ),
                 data: (places) {
                   if (query.trim().isNotEmpty && places.isEmpty) {
                     return const EmptyState(
                       icon: Icons.search_off,
                       title: 'Ничего не найдено',
                       subtitle: 'Попробуйте другой запрос.',
+                    );
+                  }
+                  if (query.trim().isEmpty) {
+                    return const Center(
+                      child: Text('Введите запрос для поиска'),
                     );
                   }
                   return ListView.builder(

@@ -1,19 +1,22 @@
 import '../../domain/repositories/favorites_repository.dart';
 
 class FavoritesRepositoryMock implements FavoritesRepository {
-  final Set<String> _ids = {'1'};
+  FavoritesRepositoryMock([Set<String>? initial]) : _ids = {...?initial};
+
+  final Set<String> _ids;
 
   @override
-  Set<String> get favoriteIds => Set.unmodifiable(_ids);
+  Stream<Set<String>> watchFavoriteIds() async* {
+    yield Set.unmodifiable(_ids);
+  }
 
   @override
-  bool isFavorite(String placeId) => _ids.contains(placeId);
+  Future<void> remove(String placeId) async {
+    _ids.remove(placeId);
+  }
 
   @override
-  void remove(String placeId) => _ids.remove(placeId);
-
-  @override
-  void toggle(String placeId) {
+  Future<void> toggle(String placeId) async {
     if (_ids.contains(placeId)) {
       _ids.remove(placeId);
     } else {

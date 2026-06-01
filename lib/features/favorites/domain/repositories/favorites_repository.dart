@@ -1,9 +1,7 @@
 abstract class FavoritesRepository {
-  Set<String> get favoriteIds;
+  Stream<Set<String>> watchFavoriteIds();
 
-  bool isFavorite(String placeId);
+  Future<void> toggle(String placeId);
 
-  void toggle(String placeId);
-
-  void remove(String placeId);
+  Future<void> remove(String placeId);
 }

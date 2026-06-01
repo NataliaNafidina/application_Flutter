@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/repositories/places_repository_mock.dart';
+import '../../data/catalog/places_catalog.dart';
 import '../../domain/entities/place.dart';
 import 'place_image.dart';
 
@@ -17,7 +17,7 @@ class PlaceCompactTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final category =
-        PlacesRepositoryMock.categoryById(place.categoryId);
+        PlacesCatalog.categoryById(place.categoryId);
 
     return InkWell(
       onTap: onTap,
@@ -29,7 +29,7 @@ class PlaceCompactTile extends StatelessWidget {
               width: 72,
               height: 72,
               child: PlaceImage(
-                imageUrl: place.imageUrl,
+                imageUrl: place.coverImageUrl,
                 height: 72,
                 borderRadius: BorderRadius.circular(14),
               ),

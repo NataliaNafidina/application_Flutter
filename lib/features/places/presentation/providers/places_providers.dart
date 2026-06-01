@@ -2,26 +2,47 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../favorites/presentation/providers/favorites_providers.dart';
-import '../../data/repositories/places_repository_mock.dart';
+import '../../../../core/providers/database_providers.dart';
+import '../../../../core/providers/network_providers.dart';
+import '../../../../core/storage/storage_providers.dart';
+import '../../data/catalog/places_catalog.dart';
+import '../../data/repositories/places_repository_exception.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/place.dart';
-import '../../domain/repositories/places_repository.dart';
-
-final placesRepositoryProvider = Provider<PlacesRepository>((ref) {
-  return PlacesRepositoryMock();
-});
+import '../../domain/places_filter.dart';
 
 final categoriesProvider = FutureProvider<List<Category>>((ref) async {
   return ref.watch(placesRepositoryProvider).getCategories();
 });
 
-final allPlacesProvider = FutureProvider<List<Place>>((ref) async {
-  return ref.watch(placesRepositoryProvider).getPlaces();
-});
+class SelectedCategoriesNotifier extends StateNotifier<Set<String>> {
+  SelectedCategoriesNotifier(this._ref) : super({}) {
+    _loadFromStorage();
+  }
+
+  final Ref _ref;
+
+  Future<void> _loadFromStorage() async {
+    final saved =
+        await _ref.read(filterStorageProvider).loadSelectedCategoryIds();
+    state = Set<String>.from(saved);
+  }
+
+  Future<void> updateSelection(Set<String> ids) async {
+    state = Set<String>.from(ids);
+    await _ref.read(filterStorageProvider).saveSelectedCategoryIds(state);
+  }
+
+  Future<void> clearAll() async {
+    state = {};
+    await _ref.read(filterStorageProvider).clearAll();
+  }
+}
 
 final selectedCategoriesProvider =
-    StateProvider<Set<String>>((ref) => <String>{});
+    StateNotifierProvider<SelectedCategoriesNotifier, Set<String>>((ref) {
+  return SelectedCategoriesNotifier(ref);
+});
 
 final searchQueryProvider = StateProvider<String>((ref) => '');
 
@@ -36,6 +57,12 @@ class DebouncedSearchQueryNotifier extends StateNotifier<String> {
       _timer?.cancel();
       _timer = Timer(const Duration(milliseconds: 300), () {
         state = next;
+        final trimmed = next.trim();
+        if (trimmed.length >= 2) {
+          unawaited(
+            _ref.read(historySearchDaoProvider).addQuery(trimmed),
+          );
+        }
       });
     });
   }
@@ -50,56 +77,70 @@ class DebouncedSearchQueryNotifier extends StateNotifier<String> {
   }
 }
 
-final placesListProvider = Provider<AsyncValue<List<Place>>>((ref) {
-  final placesAsync = ref.watch(allPlacesProvider);
+PlacesFilter _buildFilter(Ref ref) {
+  final query = ref.watch(debouncedSearchQueryProvider).trim();
   final selected = ref.watch(selectedCategoriesProvider);
 
-  return placesAsync.whenData((places) {
-    if (selected.isEmpty) return places;
-    return places.where((p) => selected.contains(p.categoryId)).toList();
-  });
+  return PlacesFilter(
+    nameFilter: query.isEmpty ? null : query,
+    typeFilter: selected.isEmpty ? null : selected,
+  );
+}
+
+/// Синхронизация каталога с API (invalidate для повтора).
+final placesCatalogSyncProvider = FutureProvider<void>((ref) async {
+  ref.read(usingMockFallbackProvider.notifier).state = false;
+  ref.read(usingCachedDataProvider.notifier).state = false;
+  await ref.read(placesRepositoryProvider).syncCatalog();
+});
+
+final placesStreamProvider = StreamProvider<List<Place>>((ref) {
+  unawaited(ref.watch(placesCatalogSyncProvider.future));
+  final filter = _buildFilter(ref);
+  return ref.read(placesRepositoryProvider).watchPlaces(
+        filter: filter.isActive ? filter : null,
+      );
+});
+
+final placesListProvider = Provider<AsyncValue<List<Place>>>((ref) {
+  final sync = ref.watch(placesCatalogSyncProvider);
+  final places = ref.watch(placesStreamProvider);
+
+  if (sync.isLoading && !places.hasValue) {
+    return const AsyncLoading();
+  }
+
+  if (sync.hasError) {
+    final err = sync.error!;
+    final message = err is PlacesRepositoryException
+        ? err.message
+        : err.toString().replaceFirst('Exception: ', '');
+    if (!places.hasValue || (places.value?.isEmpty ?? true)) {
+      return AsyncError(message, sync.stackTrace ?? StackTrace.current);
+    }
+  }
+
+  return places;
 });
 
 final searchResultsProvider = Provider<AsyncValue<List<Place>>>((ref) {
-  final placesAsync = ref.watch(allPlacesProvider);
-  final query = ref.watch(debouncedSearchQueryProvider).trim().toLowerCase();
-  final selected = ref.watch(selectedCategoriesProvider);
-
-  return placesAsync.whenData((places) {
-    var result = places;
-    if (selected.isNotEmpty) {
-      result =
-          result.where((p) => selected.contains(p.categoryId)).toList();
-    }
-    if (query.isEmpty) return result;
-    return result
-        .where(
-          (p) =>
-              p.name.toLowerCase().contains(query) ||
-              p.shortDescription.toLowerCase().contains(query) ||
-              p.address.toLowerCase().contains(query),
-        )
-        .toList();
-  });
+  return ref.watch(placesListProvider);
 });
 
 final placeDetailsProvider =
     FutureProvider.family<Place?, String>((ref, id) async {
-  return ref.watch(placesRepositoryProvider).getPlaceById(id);
+  try {
+    return await ref.watch(placesRepositoryProvider).getPlaceById(id);
+  } on PlacesRepositoryException catch (e) {
+    throw Exception(e.message);
+  }
 });
 
-/// Категория по id для отображения на UI.
 final categoryByIdProvider =
     Provider.family<Category?, String>((ref, categoryId) {
-  return PlacesRepositoryMock.categoryById(categoryId);
+  return PlacesCatalog.categoryById(categoryId);
 });
 
-/// Места в избранном с данными каталога.
-final favoritePlacesProvider = Provider<AsyncValue<List<Place>>>((ref) {
-  final placesAsync = ref.watch(allPlacesProvider);
-  final favorites = ref.watch(favoritesProvider);
-
-  return placesAsync.whenData((places) {
-    return places.where((p) => favorites.contains(p.id)).toList();
-  });
+final favoritePlacesProvider = StreamProvider<List<Place>>((ref) {
+  return ref.watch(favoritesDaoProvider).watchFavoritePlaces();
 });

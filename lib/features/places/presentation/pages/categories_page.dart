@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme_context.dart';
 import '../providers/places_providers.dart';
 
 class CategoriesPage extends ConsumerWidget {
@@ -34,15 +35,13 @@ class CategoriesPage extends ConsumerWidget {
                           ),
                           const Spacer(),
                           TextButton(
-                            onPressed: () {
-                              ref
-                                  .read(selectedCategoriesProvider.notifier)
-                                  .state = {};
-                            },
-                            child: const Text(
+                            onPressed: () => ref
+                                .read(selectedCategoriesProvider.notifier)
+                                .clearAll(),
+                            child: Text(
                               'Очистить',
                               style: TextStyle(
-                                color: AppColors.accentDark,
+                                color: context.accentIcon,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -50,17 +49,17 @@ class CategoriesPage extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    const Padding(
-                      padding: EdgeInsets.fromLTRB(20, 4, 20, 0),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: Text(
                           'КАТЕГОРИИ',
-                          style: TextStyle(
-                            fontSize: 13,
-                            letterSpacing: 1.2,
-                            color: AppColors.textMuted,
-                          ),
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                fontSize: 13,
+                                letterSpacing: 1.2,
+                                color: AppColors.textMuted,
+                              ),
                         ),
                       ),
                     ),
@@ -89,10 +88,8 @@ class CategoriesPage extends ConsumerWidget {
                                 next.add(category.id);
                               }
                               ref
-                                  .read(
-                                    selectedCategoriesProvider.notifier,
-                                  )
-                                  .state = next;
+                                  .read(selectedCategoriesProvider.notifier)
+                                  .updateSelection(next);
                             },
                             child: Column(
                               children: [
@@ -102,14 +99,14 @@ class CategoriesPage extends ConsumerWidget {
                                     Container(
                                       width: 88,
                                       height: 88,
-                                      decoration: const BoxDecoration(
-                                        color: AppColors.accentBg,
+                                      decoration: BoxDecoration(
+                                        color: context.surfaceMuted,
                                         shape: BoxShape.circle,
                                       ),
                                       child: Icon(
                                         category.icon,
                                         size: 32,
-                                        color: AppColors.accentDark,
+                                        color: context.accentIcon,
                                       ),
                                     ),
                                     if (isSelected)
@@ -120,7 +117,7 @@ class CategoriesPage extends ConsumerWidget {
                                           width: 24,
                                           height: 24,
                                           decoration: BoxDecoration(
-                                            color: AppColors.navy,
+                                            color: AppColors.burgundy,
                                             shape: BoxShape.circle,
                                             border: Border.all(
                                               color: Theme.of(context)
@@ -141,10 +138,7 @@ class CategoriesPage extends ConsumerWidget {
                                 Text(
                                   category.name,
                                   textAlign: TextAlign.center,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall
-                                      ?.copyWith(color: AppColors.navySoft),
+                                  style: Theme.of(context).textTheme.bodySmall,
                                 ),
                               ],
                             ),
@@ -164,11 +158,11 @@ class CategoriesPage extends ConsumerWidget {
                         : () => context.pop(),
                     style: FilledButton.styleFrom(
                       backgroundColor: selected.isEmpty
-                          ? const Color(0xFFE5E5EA)
-                          : AppColors.accent,
+                          ? context.surfaceSubtle
+                          : context.primaryAction,
                       foregroundColor: selected.isEmpty
-                          ? AppColors.navySoft
-                          : Colors.white,
+                          ? AppColors.textMuted
+                          : context.onPrimaryAction,
                       minimumSize: const Size.fromHeight(52),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),

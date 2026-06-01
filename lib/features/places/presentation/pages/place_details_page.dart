@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/theme/app_colors.dart';
-import '../../data/repositories/places_repository_mock.dart';
+import '../../../../core/theme/app_theme_context.dart';
+import '../../../../core/widgets/async_error_view.dart';
+import '../../data/catalog/places_catalog.dart';
 import '../../../favorites/presentation/providers/favorites_providers.dart';
 import '../providers/places_providers.dart';
-import '../widgets/place_image.dart';
+import '../widgets/place_image_gallery.dart';
 
 class PlaceDetailsPage extends ConsumerWidget {
   const PlaceDetailsPage({super.key, required this.placeId});
@@ -16,19 +17,22 @@ class PlaceDetailsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final placeAsync = ref.watch(placeDetailsProvider(placeId));
-    final favorites = ref.watch(favoritesProvider);
+    final favorites = ref.watch(favoritesIdsProvider).value ?? const <String>{};
     final isFavorite = favorites.contains(placeId);
 
     return Scaffold(
       body: placeAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Ошибка: $e')),
+        error: (e, _) => AsyncErrorView(
+          message: e.toString().replaceFirst('Exception: ', ''),
+          onRetry: () => ref.invalidate(placeDetailsProvider(placeId)),
+        ),
         data: (place) {
           if (place == null) {
             return const Center(child: Text('Место не найдено'));
           }
           final category =
-              PlacesRepositoryMock.categoryById(place.categoryId);
+              PlacesCatalog.categoryById(place.categoryId);
           final categoryLabel = category?.name.toLowerCase() ?? '';
 
           return Stack(
@@ -38,7 +42,10 @@ class PlaceDetailsPage extends ConsumerWidget {
                   SliverToBoxAdapter(
                     child: Stack(
                       children: [
-                        PlaceImage(imageUrl: place.imageUrl, height: 380),
+                        PlaceImageGallery(
+                          imageUrls: place.imageUrls,
+                          height: 380,
+                        ),
                         Positioned(
                           top: MediaQuery.paddingOf(context).top + 8,
                           left: 8,
@@ -80,10 +87,7 @@ class PlaceDetailsPage extends ConsumerWidget {
                               vertical: 10,
                             ),
                             decoration: BoxDecoration(
-                              color: Theme.of(context).brightness ==
-                                      Brightness.dark
-                                  ? AppColors.darkBgElevated
-                                  : AppColors.bgSearch,
+                              color: context.surfaceSubtle,
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
@@ -91,7 +95,7 @@ class PlaceDetailsPage extends ConsumerWidget {
                               style: Theme.of(context)
                                   .textTheme
                                   .bodySmall
-                                  ?.copyWith(color: AppColors.accentDark),
+                                  ?.copyWith(color: context.accentIcon),
                             ),
                           ),
                           const SizedBox(height: 16),
@@ -112,8 +116,9 @@ class PlaceDetailsPage extends ConsumerWidget {
                 child: Material(
                   color: Theme.of(context).scaffoldBackgroundColor,
                   child: InkWell(
-                    onTap: () =>
-                        ref.read(favoritesProvider.notifier).toggle(placeId),
+                    onTap: () => ref
+                        .read(favoritesRepositoryProvider)
+                        .toggle(placeId),
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 18),
                       decoration: BoxDecoration(

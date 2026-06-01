@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 abstract class SettingsRepository {
-  ThemeMode get themeMode;
+  Future<ThemeMode> getThemeMode();
 
-  void setThemeMode(ThemeMode mode);
+  Future<void> setThemeMode(ThemeMode mode);
+
+  Future<bool> isOnboardingCompleted();
+
+  Future<void> setOnboardingCompleted(bool value);
 }

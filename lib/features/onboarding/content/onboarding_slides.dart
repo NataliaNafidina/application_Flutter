@@ -15,18 +15,18 @@ class OnboardingSlideData {
 const onboardingSlides = [
   OnboardingSlideData(
     title: 'Добро пожаловать в Путеводитель',
-    subtitle: 'Ищи новые локации и сохраняй самые любимые.',
+    subtitle: '',
     icon: Icons.signpost_outlined,
   ),
   OnboardingSlideData(
     title: 'Ищи и фильтруй по категориям',
     subtitle:
-        'Музеи, парки, кафе и другие места — выбери то, что интересно именно тебе.',
+        'Музеи, храмы, театры и памятники — выбери то, что хочется увидеть сегодня.',
     icon: Icons.search,
   ),
   OnboardingSlideData(
     title: 'Сохраняй в избранное',
-    subtitle: 'Понравившиеся места всегда под рукой — без повторного поиска.',
+    subtitle: 'Эрмитаж, Невский, Спас на Крови — любимые места всегда под рукой.',
     icon: Icons.favorite_border,
   ),
 ];

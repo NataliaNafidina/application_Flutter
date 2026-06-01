@@ -15,19 +15,21 @@ class OnboardingSlide extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(data.icon, size: 80, color: AppColors.navy),
+          Icon(data.icon, size: 80, color: AppColors.burgundy),
           const SizedBox(height: 36),
           Text(
             data.title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineMedium,
           ),
-          const SizedBox(height: 16),
-          Text(
-            data.subtitle,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          if (data.subtitle.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(
+              data.subtitle,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+          ],
         ],
       ),
     );

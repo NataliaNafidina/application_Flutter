@@ -7,7 +7,7 @@ class Place {
     required this.shortDescription,
     required this.fullDescription,
     required this.address,
-    this.imageUrl,
+    this.imageUrls = const [],
   });
 
   final String id;
@@ -16,7 +16,11 @@ class Place {
   final String shortDescription;
   final String fullDescription;
   final String address;
-  final String? imageUrl;
+  final List<String> imageUrls;
+
+  /// Первое фото — обложка в списке и поиске.
+  String? get coverImageUrl =>
+      imageUrls.isNotEmpty ? imageUrls.first : null;
 
   Place copyWith({
     String? id,
@@ -25,7 +29,7 @@ class Place {
     String? shortDescription,
     String? fullDescription,
     String? address,
-    String? imageUrl,
+    List<String>? imageUrls,
   }) {
     return Place(
       id: id ?? this.id,
@@ -34,7 +38,7 @@ class Place {
       shortDescription: shortDescription ?? this.shortDescription,
       fullDescription: fullDescription ?? this.fullDescription,
       address: address ?? this.address,
-      imageUrl: imageUrl ?? this.imageUrl,
+      imageUrls: imageUrls ?? this.imageUrls,
     );
   }
 }

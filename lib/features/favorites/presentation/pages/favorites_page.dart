@@ -53,7 +53,7 @@ class FavoritesPage extends ConsumerWidget {
                         onTap: () => context.push('/places/${place.id}'),
                         onFavoriteToggle: () {},
                         onRemove: () => ref
-                            .read(favoritesProvider.notifier)
+                            .read(favoritesRepositoryProvider)
                             .remove(place.id),
                       );
                     },

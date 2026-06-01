@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../data/repositories/places_repository_mock.dart';
+import '../../data/catalog/places_catalog.dart';
 import '../../domain/entities/place.dart';
 import 'place_image.dart';
 
@@ -26,7 +26,7 @@ class PlaceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final category =
-        PlacesRepositoryMock.categoryById(place.categoryId);
+        PlacesCatalog.categoryById(place.categoryId);
     final categoryLabel = category?.name.toLowerCase() ?? '';
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final footerColor =
@@ -44,9 +44,9 @@ class PlaceCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(18),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.navy.withValues(alpha: 0.08),
-                  blurRadius: 12,
-                  offset: const Offset(0, 2),
+                  color: AppColors.ink.withValues(alpha: 0.1),
+                  blurRadius: 14,
+                  offset: const Offset(0, 3),
                 ),
               ],
             ),
@@ -57,7 +57,7 @@ class PlaceCard extends StatelessWidget {
                 children: [
                   Stack(
                     children: [
-                      PlaceImage(imageUrl: place.imageUrl, height: 200),
+                      PlaceImage(imageUrl: place.coverImageUrl, height: 200),
                       if (categoryLabel.isNotEmpty)
                         Positioned(
                           top: 14,

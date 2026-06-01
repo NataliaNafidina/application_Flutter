@@ -52,12 +52,11 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               alignment: Alignment.centerRight,
               child: TextButton(
                 onPressed: _finish,
-                child: const Text(
+                child: Text(
                   'Пропустить',
-                  style: TextStyle(
-                    color: AppColors.accentDark,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: AppColors.burgundy,
+                      ),
                 ),
               ),
             ),
@@ -77,8 +76,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 child: FilledButton(
                   onPressed: _finish,
                   style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.accent,
-                    foregroundColor: Colors.white,
+                    backgroundColor: AppColors.gold,
+                    foregroundColor: AppColors.ink,
                     minimumSize: const Size.fromHeight(52),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -99,13 +98,12 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
                 child: TextButton(
                   onPressed: _next,
-                  child: const Text(
+                  child: Text(
                     'Далее',
-                    style: TextStyle(
-                      color: AppColors.accentDark,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                    ),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: AppColors.burgundy,
+                          fontSize: 16,
+                        ),
                   ),
                 ),
               ),
@@ -135,7 +133,7 @@ class _OnboardingDots extends StatelessWidget {
             width: active ? 28 : 8,
             height: 8,
             decoration: BoxDecoration(
-              color: active ? AppColors.accent : const Color(0xFFD1D1D6),
+              color: active ? AppColors.gold : const Color(0xFFD1D1D6),
               borderRadius: BorderRadius.circular(active ? 4 : 4),
             ),
           );

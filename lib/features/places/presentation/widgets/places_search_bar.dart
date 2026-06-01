@@ -55,7 +55,10 @@ class PlacesSearchBar extends StatelessWidget {
             IconButton(
               onPressed: onFilterTap,
               tooltip: 'Категории',
-              icon: const Icon(Icons.tune, color: AppColors.navy),
+              icon: Icon(
+                Icons.tune,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
           ],
         ],

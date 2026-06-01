@@ -1,27 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/repositories/settings_repository_mock.dart';
+import '../../../../core/storage/storage_providers.dart';
+import '../../data/datasources/settings_local_data_source.dart';
+import '../../data/repositories/settings_repository_impl.dart';
 import '../../domain/repositories/settings_repository.dart';
+import '../../../../core/storage/shared_preferences_provider.dart';
+
+final settingsLocalDataSourceProvider =
+    Provider<SettingsLocalDataSource>((ref) {
+  return SettingsLocalDataSource(ref.watch(sharedPreferencesProvider));
+});
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
-  return SettingsRepositoryMock();
+  return SettingsRepositoryImpl(
+    ref.watch(settingsLocalDataSourceProvider),
+    ref.watch(themeModeStorageProvider),
+  );
 });
 
 final themeModeProvider =
-    NotifierProvider<ThemeModeNotifier, ThemeMode>(ThemeModeNotifier.new);
+    AsyncNotifierProvider<ThemeModeNotifier, ThemeMode>(ThemeModeNotifier.new);
 
-class ThemeModeNotifier extends Notifier<ThemeMode> {
+class ThemeModeNotifier extends AsyncNotifier<ThemeMode> {
   @override
-  ThemeMode build() {
-    return ref.read(settingsRepositoryProvider).themeMode;
+  Future<ThemeMode> build() async {
+    return ref.read(themeModeStorageProvider).read();
   }
 
-  void setDark(bool isDark) {
+  Future<void> setDark(bool isDark) async {
     final mode = isDark ? ThemeMode.dark : ThemeMode.light;
-    ref.read(settingsRepositoryProvider).setThemeMode(mode);
-    state = mode;
+    await ref.read(themeModeStorageProvider).write(mode);
+    await ref.read(settingsRepositoryProvider).setThemeMode(mode);
+    state = AsyncData(mode);
   }
 
-  void toggle() => setDark(state != ThemeMode.dark);
+  void toggle() => setDark(state.value != ThemeMode.dark);
 }

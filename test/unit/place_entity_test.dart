@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nafidina_navigator/features/places/data/catalog/places_catalog.dart';
 import 'package:nafidina_navigator/features/places/data/repositories/places_repository_mock.dart';
 import 'package:nafidina_navigator/features/places/domain/entities/place.dart';
 
@@ -12,9 +13,20 @@ void main() {
       expect(categories.map((c) => c.id).toSet().length, 9);
     });
 
-    test('returns at least 10 demo places', () async {
+    test('returns 6 Saint Petersburg landmarks', () async {
       final places = await repository.getPlaces();
-      expect(places.length, greaterThanOrEqualTo(10));
+      expect(places.length, 6);
+      expect(
+        places.map((p) => p.name).toSet(),
+        containsAll([
+          'Государственный Эрмитаж',
+          'Невский проспект',
+          'Петропавловская крепость',
+          'Мариинский театр',
+          'Казанский собор',
+          'Храм Спаса на Крови',
+        ]),
+      );
     });
 
     test('place entities have required fields without rating', () async {
@@ -26,8 +38,10 @@ void main() {
         expect(place.shortDescription, isNotEmpty);
         expect(place.fullDescription, isNotEmpty);
         expect(place.address, isNotEmpty);
+        expect(place.imageUrls.length, 3);
+        expect(place.coverImageUrl, isNotNull);
         expect(
-          PlacesRepositoryMock.categoryById(place.categoryId),
+          PlacesCatalog.categoryById(place.categoryId),
           isNotNull,
           reason: 'categoryId must reference seed category',
         );
